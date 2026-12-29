@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ООО «ГЕРМЕССТРОЙ» — Пожарная безопасность и строительство</title>
+<script>document.documentElement.classList.add('js-ready');</script>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --primary:#0ea5e9; --primary-dark:#0284c7;
+    --accent:#f97316; --accent-dark:#ea580c;
+    --dark:#0f172a; --dark-2:#1e293b;
+    --light:#f8fafc; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --radius:16px;
+    --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+    --shadow-md:0 8px 24px rgba(15,23,42,.1);
+    --shadow-lg:0 20px 48px rgba(15,23,42,.16);
+    --transition:.3s cubic-bezier(.4,0,.2,1);
+  }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body {
+    font-family:'Segoe UI', system-ui, -apple-system, Tahoma, sans-serif;
+    background:var(--light); color:var(--text); line-height:1.6;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  img { max-width:100%; display:block; }
+  a { color:inherit; text-decoration:none; }
+  button { font-family:inherit; cursor:pointer; border:none; background:none; }
+  .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+  /* Прогресс-бар */
+  .progress-bar { position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--primary), var(--accent));
+    z-index:1000; transition:width .1s linear; }
+
+  /* HEADER */
+  .header { position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:16px 0; transition:var(--transition);
+    background:rgba(15,23,42,.9);
+    border-bottom:1px solid rgba(255,255,255,.08); }
+  @supports (backdrop-filter:blur(14px)) {
+    .header { background:rgba(15,23,42,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  }
+  .header.scrolled { padding:10px 0; background:rgba(15,23,42,.88);
+    box-shadow:0 4px 24px rgba(0,0,0,.25); }
+  .header-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .logo { display:flex; align-items:center; gap:12px; color:#fff; }
+  .logo-mark { width:44px; height:44px; border-radius:12px; flex-shrink:0;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1rem; color:#fff;
+    box-shadow:0 4px 16px rgba(14,165,233,.4); transition:transform var(--transition); }
+  .logo:hover .logo-mark { transform:rotate(-8deg) scale(1.05); }
+  .logo-text strong { display:block; font-size:1.05rem; letter-spacing:.3px; line-height:1.2; }
+  .logo-text span { font-size:.72rem; color:#94a3b8; letter-spacing:.4px; }
+  .nav { display:flex; gap:28px; align-items:center; }
+  .nav a { color:#e2e8f0; font-size:.92rem; font-weight:500;
+    position:relative; padding:4px 0; transition:color var(--transition); }
+  .nav a::after { content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:linear-gradient(90deg, var(--primary), var(--accent)); transition:width var(--transition); }
+  .nav a:hover { color:#fff; }
+  .nav a:hover::after { width:100%; }
+  .nav .nav-phone { padding:8px 18px; border-radius:10px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color:#fff; font-weight:600; font-size:.88rem;
+    box-shadow:0 4px 14px rgba(249,115,22,.35);
+    transition:transform var(--transition), box-shadow var(--transition); }
+  .nav .nav-phone::after { display:none; }
+  .nav .nav-phone:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(249,115,22,.5); }
+  .burger { display:none; width:44px; height:44px; border-radius:10px;
+    background:rgba(255,255,255,.08); position:relative;
+    align-items:center; justify-content:center; flex-direction:column; gap:5px; }
+  .burger span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; transition:var(--transition); }
+  .burger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity:0; }
+  .burger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  /* HERO */
+  .hero { position:relative; min-height:100vh; display:flex; align-items:center;
+    padding:140px 0 80px; overflow:hidden;
+    background:linear-gradient(135deg, #0b1220 0%, #122234 50%, #1a0f0a 100%);
+    color:#fff; }
+  .hero::before { content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 25%, rgba(14,165,233,.35), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 75%, rgba(249,115,22,.35), transparent 60%);
+    animation:heroGlow 14s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes heroGlow {
+    0% { transform:scale(1) translate(0,0); opacity:1; }
+    100% { transform:scale(1.15) translate(2%,-2%); opacity:.85; }
+  }
+  .hero-grid { position:absolute; inset:0; opacity:.06;
+    background-image:
+      linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%); }
+  .hero-blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:.35;
+    pointer-events:none; animation:blobFloat 18s ease-in-out infinite; }
+  .hero-blob.b1 { width:420px; height:420px; background:#0ea5e9; top:-80px; left:-120px; }
+  .hero-blob.b2 { width:380px; height:380px; background:#f97316; bottom:-100px; right:-100px; animation-delay:-6s; }
+  .hero-blob.b3 { width:260px; height:260px; background:#7c3aed; top:40%; left:45%; animation-delay:-12s; opacity:.2; }
+  @keyframes blobFloat {
+    0%,100% { transform:translate(0,0) scale(1); }
+    50% { transform:translate(30px,-40px) scale(1.1); }
+  }
+  .hero-content { position:relative; z-index:2; max-width:820px; }
+  .badge { display:inline-flex; align-items:center; gap:8px;
+    padding:8px 16px; border-radius:30px; font-size:.82rem; font-weight:600;
+    background:rgba(14,165,233,.15); border:1px solid rgba(14,165,233,.4);
+    color:#7dd3fc; margin-bottom:24px; letter-spacing:.3px; }
+  .badge::before { content:""; width:8px; height:8px; border-radius:50%;
+    background:#22c55e; box-shadow:0 0 12px #22c55e; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(1.3); } }
+  .hero h1 { font-size:clamp(2rem, 5.5vw, 3.8rem); font-weight:800; line-height:1.1;
+    letter-spacing:-1px; margin-bottom:22px; }
+  .hero h1 .grad { color:#fbbf24; }
+  @supports (background-clip:text) or (-webkit-background-clip:text) {
+    .hero h1 .grad {
+      background:linear-gradient(90deg, #7dd3fc 0%, #fbbf24 50%, #fb923c 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+  }
+  .hero p { font-size:clamp(1rem, 1.4vw, 1.15rem); color:#cbd5e1; max-width:640px; margin-bottom:36px; }
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px; border-radius:12px; font-weight:600; font-size:.95rem;
+    transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
+    cursor:pointer; }
+  .btn-primary { background:linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color:#fff; box-shadow:0 10px 28px rgba(249,115,22,.4); }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(249,115,22,.55); }
+  .btn-outline { border:1.5px solid rgba(125,211,252,.5); color:#bae6fd; background:rgba(14,165,233,.08); }
+  .btn-outline:hover { background:rgba(14,165,233,.18); transform:translateY(-3px); }
+
+  /* STATS */
+  .stats { position:relative; z-index:3; margin-top:-60px; padding-bottom:40px; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:20px; background:#fff; border-radius:20px; padding:36px 28px; box-shadow:var(--shadow-lg); }
+  .stat { text-align:center; }
+  .stat .num { font-size:clamp(2rem, 3.5vw, 2.8rem); font-weight:800; line-height:1;
+    color:var(--primary); margin-bottom:8px; }
+  .stat .label { font-size:.85rem; color:var(--muted); font-weight:500; }
+
+  /* SECTIONS */
+  .section { padding:90px 0; }
+  .section-dark { background:linear-gradient(135deg, #0b1220, #1a2332); color:#fff; }
+  .section-dark .section-title { color:#fff; }
+  .section-dark .section-sub { color:#94a3b8; }
+  .section-head { text-align:center; margin-bottom:56px; }
+  .section-title { font-size:clamp(1.6rem, 3.5vw, 2.3rem); font-weight:800;
+    letter-spacing:-.5px; margin-bottom:14px; color:var(--dark); }
+  .section-title .accent { color:var(--accent); }
+  .section-sub { color:var(--muted); max-width:620px; margin:0 auto; font-size:1rem; }
+
+  /* REVEAL — прогрессивное улучшение! */
+  /* По умолчанию (без JS) всё видно */
+  .reveal { transition:opacity .7s ease, transform .7s ease; }
+  /* Скрываем только если JS активен */
+  html.js-ready .reveal { opacity:0; transform:translateY(36px); }
+  html.js-ready .reveal.visible { opacity:1; transform:translateY(0); }
+  html.js-ready .reveal.d1 { transition-delay:.08s; }
+  html.js-ready .reveal.d2 { transition-delay:.16s; }
+  html.js-ready .reveal.d3 { transition-delay:.24s; }
+
+  /* FILTER */
+  .filter { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:40px; }
+  .filter button { padding:10px 22px; border-radius:30px; font-size:.88rem; font-weight:600;
+    color:var(--muted); background:#fff; border:1.5px solid var(--border); transition:var(--transition); }
+  .filter button:hover { color:var(--primary); border-color:var(--primary); }
+  .filter button.active { background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff; border-color:transparent; box-shadow:0 6px 18px rgba(14,165,233,.35); }
+
+  /* SERVICES */
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:18px; }
+  .service-card { background:#fff; border-radius:var(--radius); padding:24px 22px;
+    box-shadow:var(--shadow-sm); border:1px solid var(--border);
+    display:flex; align-items:flex-start; gap:14px;
+    transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    position:relative; overflow:hidden; }
+  .service-card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:linear-gradient(180deg, var(--primary), var(--accent));
+    transform:scaleY(0); transform-origin:top; transition:transform var(--transition); }
+  .service-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-md); border-color:transparent; }
+  .service-card:hover::before { transform:scaleY(1); }
+  .service-icon { width:48px; height:48px; border-radius:12px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+    background:linear-gradient(135deg, rgba(14,165,233,.12), rgba(249,115,22,.12));
+    transition:transform var(--transition); }
+  .service-card:hover .service-icon { transform:scale(1.1) rotate(-5deg); }
+  .service-card p { font-size:.93rem; font-weight:500; line-height:1.45; }
+
+  /* DOCS */
+  .docs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:22px; }
+  .doc-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    border-radius:var(--radius); padding:30px 26px;
+    transition:transform var(--transition), background var(--transition), border-color var(--transition);
+    position:relative; overflow:hidden; }
+  .doc-card:hover { transform:translateY(-6px); background:rgba(255,255,255,.08);
+    border-color:rgba(14,165,233,.4); }
+  .doc-card::after { content:"📄"; position:absolute; right:16px; top:14px; font-size:3rem; opacity:.1; }
+  .doc-card h3 { font-size:1.05rem; margin-bottom:10px; color:#fbbf24; }
+  .doc-card p { font-size:.9rem; color:#cbd5e1; margin-bottom:14px; }
+  .doc-lic { display:inline-block; padding:5px 14px; border-radius:20px;
+    font-size:.8rem; font-weight:600; color:#7dd3fc;
+    background:rgba(14,165,233,.15); border:1px solid rgba(14,165,233,.4); }
+
+  /* CLIENTS */
+  .marquee { overflow:hidden; position:relative; padding:10px 0;
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+  .marquee-track { display:flex; gap:14px; width:max-content; animation:marquee 50s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state:paused; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  .client-chip { padding:12px 22px; border-radius:30px; font-size:.88rem; font-weight:500;
+    background:#fff; border:1px solid var(--border); color:var(--text);
+    box-shadow:var(--shadow-sm); white-space:nowrap;
+    transition:transform var(--transition), border-color var(--transition), color var(--transition); }
+  .client-chip:hover { transform:translateY(-3px); border-color:var(--accent); color:var(--accent); }
+  .clients-note { text-align:center; margin-top:26px; color:var(--muted); font-size:.9rem; font-style:italic; }
+
+  /* ADVANTAGES */
+  .adv-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+  .adv-card { background:#fff; border-radius:var(--radius); padding:32px 26px;
+    box-shadow:var(--shadow-sm); border:1px solid var(--border);
+    transition:transform var(--transition), box-shadow var(--transition); position:relative; }
+  .adv-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-md); }
+  .adv-icon { width:56px; height:56px; border-radius:14px; margin-bottom:18px;
+    display:flex; align-items:center; justify-content:center; font-size:1.6rem;
+    background:linear-gradient(135deg, rgba(14,165,233,.15), rgba(249,115,22,.15));
+    transition:transform var(--transition); }
+  .adv-card:hover .adv-icon { transform:scale(1.1) rotate(-6deg); }
+  .adv-card h3 { font-size:1.05rem; margin-bottom:8px; color:var(--dark); }
+  .adv-card p { font-size:.9rem; color:var(--muted); }
+
+  /* CONTACT */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+  .contact-info h3 { font-size:1.4rem; margin-bottom:14px; color:#fff; }
+  .contact-info > p { color:#94a3b8; margin-bottom:26px; }
+  .contact-list { list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .contact-list li { display:flex; gap:14px; align-items:flex-start;
+    padding:16px; border-radius:12px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+    transition:background var(--transition); }
+  .contact-list li:hover { background:rgba(255,255,255,.09); }
+  .contact-list .ic { flex-shrink:0; width:40px; height:40px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+    background:linear-gradient(135deg, rgba(14,165,233,.25), rgba(249,115,22,.25)); }
+  .contact-list small { display:block; font-size:.72rem; color:#64748b; text-transform:uppercase;
+    letter-spacing:.5px; margin-bottom:2px; }
+  .contact-list strong { font-size:.92rem; color:#e2e8f0; font-weight:500; word-break:break-word; }
+  .contact-form { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    border-radius:var(--radius); padding:32px 28px; }
+  .contact-form h3 { font-size:1.2rem; margin-bottom:20px; color:#fff; }
+  .form-group { margin-bottom:16px; }
+  .form-group label { display:block; font-size:.82rem; color:#94a3b8; margin-bottom:6px; font-weight:500; }
+  .form-group input, .form-group textarea { width:100%; padding:13px 16px; border-radius:10px;
+    background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.12);
+    color:#fff; font-size:.92rem; font-family:inherit;
+    transition:border-color var(--transition), background var(--transition); }
+  .form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--primary); background:rgba(255,255,255,.1); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:#64748b; }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .contact-form .btn { width:100%; justify-content:center; }
+  .form-success { display:none; margin-top:14px; padding:12px 16px; border-radius:10px;
+    background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.4);
+    color:#86efac; font-size:.88rem; text-align:center; }
+  .form-success.visible { display:block; }
+
+  /* FOOTER */
+  footer { background:#0a1018; color:#64748b; padding:36px 0 28px;
+    border-top:3px solid var(--accent); text-align:center; font-size:.85rem; }
+  footer strong { color:#cbd5e1; }
+  footer .footer-links { display:flex; gap:20px; justify-content:center; margin:16px 0; flex-wrap:wrap; }
+  footer .footer-links a { color:#94a3b8; transition:color var(--transition); }
+  footer .footer-links a:hover { color:var(--accent); }
+
+  /* TO TOP */
+  .to-top { position:fixed; right:24px; bottom:24px; z-index:90;
+    width:50px; height:50px; border-radius:14px;
+    background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff; font-size:1.3rem; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(14,165,233,.4);
+    opacity:0; pointer-events:none; transform:translateY(20px);
+    transition:opacity var(--transition), transform var(--transition); }
+  .to-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+  .to-top:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(14,165,233,.55); }
+
+  /* RESPONSIVE */
+  @media (max-width:960px) { .contact-grid { grid-template-columns:1fr; } }
+  @media (max-width:820px) {
+    .nav { position:fixed; top:0; right:-100%; width:min(320px, 85vw); height:100vh;
+      flex-direction:column; align-items:flex-start; justify-content:flex-start;
+      padding:100px 28px 28px; gap:8px;
+      background:rgba(15,23,42,.97); box-shadow:-10px 0 40px rgba(0,0,0,.5);
+      transition:right .4s cubic-bezier(.4,0,.2,1); }
+    .nav.open { right:0; }
+    .nav a { width:100%; padding:14px 0; font-size:1rem; border-bottom:1px solid rgba(255,255,255,.06); }
+    .nav a::after { display:none; }
+    .nav .nav-phone { margin-top:14px; width:100%; text-align:center; justify-content:center; }
+    .burger { display:flex; }
+    .hero { min-height:auto; padding:120px 0 70px; }
+    .stats { margin-top:-40px; }
+    .stats-grid { padding:28px 20px; gap:14px; }
+    .section { padding:64px 0; }
+    .section-head { margin-bottom:40px; }
+    .to-top { right:16px; bottom:16px; width:44px; height:44px; }
+  }
+  @media (max-width:520px) {
+    .container { padding:0 16px; }
+    .hero { padding:110px 0 60px; }
+    .hero-actions { flex-direction:column; }
+    .hero-actions .btn { width:100%; justify-content:center; }
+    .stats-grid { grid-template-columns:repeat(2, 1fr); }
+    .services-grid { grid-template-columns:1fr; }
+    .adv-grid { grid-template-columns:1fr; }
+    .docs-grid { grid-template-columns:1fr; }
+    .contact-form { padding:24px 20px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <div class="logo-mark">ГС</div>
+      <div class="logo-text">
+        <strong>ГЕРМЕССТРОЙ</strong>
+        <span>Пожарная безопасность • Строительство</span>
+      </div>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#docs">Документы</a>
+      <a href="#clients">Клиенты</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#contacts">Контакты</a>
+      <a href="tel:+79189545994" class="nav-phone">📞 8 918 95-45-94</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="badge">ООО «ГЕРМЕССТРОЙ» — работаем по всему Краснодарскому краю</span>
+      <h1>Пожарная безопасность<br>и строительство <span class="grad">под ключ</span></h1>
+      <p>Полный комплекс работ: от расчёта пожарных рисков и проектирования до монтажа, обслуживания и сдачи объектов в МЧС (госпожнадзор).</p>
+      <div class="hero-actions">
+        <a href="#contacts" class="btn btn-primary">Обсудить проект →</a>
+        <a href="#services" class="btn btn-outline">Все услуги</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><div class="num" data-count="19">19</div><div class="label">направлений деятельности</div></div>
+      <div class="stat"><div class="num" data-count="19">19</div><div class="label">компаний-клиентов</div></div>
+      <div class="stat"><div class="num" data-count="3">3</div><div class="label">членства в СРО</div></div>
+      <div class="stat"><div class="num" data-count="100">100</div><div class="label">% сдача в МЧС</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Основные <span class="accent">виды деятельности</span></h2>
+      <p class="section-sub">19 направлений — от автоматической пожарной сигнализации до строительства под ключ.</p>
+    </div>
+    <div class="filter reveal">
+      <button data-filter="all" class="active">Все услуги</button>
+      <button data-filter="fire">🔥 Пожарная безопасность</button>
+      <button data-filter="security">📡 Слаботочные системы</button>
+      <button data-filter="build">🏗️ Проектирование и строительство</button>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" data-category="fire"><div class="service-icon">🔥</div><p>Автоматическая пожарная сигнализация (АПС)</p></div>
+      <div class="service-card reveal d1" data-category="fire"><div class="service-icon">📢</div><p>Система оповещения управления эвакуацией (СОУЭ)</p></div>
+      <div class="service-card reveal d2" data-category="fire"><div class="service-icon">🛡️</div><p>Огнезащитная обработка конструкций</p></div>
+      <div class="service-card reveal" data-category="fire"><div class="service-icon">💧</div><p>Автоматическая установка пожаротушения (АУПТ)</p></div>
+      <div class="service-card reveal d1" data-category="fire"><div class="service-icon">💨</div><p>Система дымоудаления</p></div>
+      <div class="service-card reveal d2" data-category="fire"><div class="service-icon">🌬️</div><p>Система вентиляции и кондиционирования</p></div>
+      <div class="service-card reveal" data-category="fire"><div class="service-icon">🚪</div><p>Установка противопожарных преград и дверей</p></div>
+      <div class="service-card reveal d1" data-category="fire"><div class="service-icon">📊</div><p>Расчёт пожарных рисков</p></div>
+      <div class="service-card reveal d2" data-category="fire"><div class="service-icon">📝</div><p>Разработка СТУ (специальных технических условий)</p></div>
+      <div class="service-card reveal" data-category="security"><div class="service-icon">🔔</div><p>Охранная сигнализация</p></div>
+      <div class="service-card reveal d1" data-category="security"><div class="service-icon">📹</div><p>Видеонаблюдение</p></div>
+      <div class="service-card reveal d2" data-category="security"><div class="service-icon">📡</div><p>Система связи</p></div>
+      <div class="service-card reveal" data-category="build"><div class="service-icon">📐</div><p>Любые виды проектирования</p></div>
+      <div class="service-card reveal d1" data-category="build"><div class="service-icon">⚡</div><p>Электромонтажные работы</p></div>
+      <div class="service-card reveal d2" data-category="build"><div class="service-icon">🏢</div><p>Фасадные работы</p></div>
+      <div class="service-card reveal" data-category="build"><div class="service-icon">🎨</div><p>Отделочные работы</p></div>
+      <div class="service-card reveal d1" data-category="build"><div class="service-icon">🌳</div><p>Благоустройство</p></div>
+      <div class="service-card reveal d2" data-category="build"><div class="service-icon">🚰</div><p>Водоснабжение и канализация</p></div>
+      <div class="service-card reveal" data-category="build"><div class="service-icon">🏗️</div><p>Строительство под ключ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="docs">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Разрешительная <span class="accent">документация</span></h2>
+      <p class="section-sub">Работаем официально, имеем все необходимые лицензии и членства в СРО.</p>
+    </div>
+    <div class="docs-grid">
+      <div class="doc-card reveal">
+        <h3>Лицензия на пожарную безопасность</h3>
+        <p>На осуществление деятельности по монтажу, техническому обслуживанию и ремонту средств обеспечения пожарной безопасности зданий и сооружений.</p>
+        <span class="doc-lic">№ 23-Б/00769</span>
+      </div>
+      <div class="doc-card reveal d1">
+        <h3>СРО «Проектирование»</h3>
+        <p>Члены саморегулируемой организации по всем видам проектирования.</p>
+        <span class="doc-lic">№ 711</span>
+      </div>
+      <div class="doc-card reveal d2">
+        <h3>СРО «Строительство»</h3>
+        <p>Члены СРО: строительство, реконструкция, капитальный ремонт, снос объектов капитального строительства.</p>
+        <span class="doc-lic">Действующее членство</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="clients">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Нам <span class="accent">доверяют</span></h2>
+      <p class="section-sub">Организации, которым мы оказывали услуги.</p>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="client-chip">АО Фирма «Агрокомплекс» им. Н.И. Ткачева</span>
+      <span class="client-chip">НАО «Красная поляна»</span>
+      <span class="client-chip">ООО ИК «Энергетические технологии»</span>
+      <span class="client-chip">ООО «Интекс»</span>
+      <span class="client-chip">ООО «Домейн»</span>
+      <span class="client-chip">АО «ГК ЕКС»</span>
+      <span class="client-chip">ООО «ДВК-инжиниринг»</span>
+      <span class="client-chip">ООО «Новолекс»</span>
+      <span class="client-chip">ПСК «Основа Сочи»</span>
+      <span class="client-chip">ООО «ДВК-Дорстрой»</span>
+      <span class="client-chip">ООО СК «ЭнергоПрогресс»</span>
+      <span class="client-chip">Индустриальный парк «Достояние»</span>
+      <span class="client-chip">ООО «Тет-а-Тет»</span>
+      <span class="client-chip">ООО «ИСП»</span>
+      <span class="client-chip">ООО «Авиастрой»</span>
+      <span class="client-chip">ООО «Инстрой Проект»</span>
+      <span class="client-chip">ООО «Константа»</span>
+      <span class="client-chip">ООО «Цитадель»</span>
+      <span class="client-chip">ООО «Ромекс-Кубань»</span>
+    </div>
+  </div>
+  <div class="container">
+    <p class="clients-note reveal">…и многие другие организации.</p>
+  </div>
+</section>
+
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Наши <span class="accent">преимущества</span></h2>
+      <p class="section-sub">Почему заказчики выбирают ООО «ГЕРМЕССТРОЙ».</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card reveal"><div class="adv-icon">📋</div><h3>Квалифицированное заключение</h3><p>Делаем профессиональное заключение по пожарной безопасности.</p></div>
+      <div class="adv-card reveal d1"><div class="adv-icon">🏛️</div><h3>Сдача в МЧС</h3><p>Сдаём свои работы в МЧС (госпожнадзор) и получаем заключение при необходимости.</p></div>
+      <div class="adv-card reveal d2"><div class="adv-icon">🤝</div><h3>Решение проблемных вопросов</h3><p>Имеем возможность решать проблемные вопросы в органах МЧС.</p></div>
+      <div class="adv-card reveal"><div class="adv-icon">👷</div><h3>Квалифицированные работники</h3><p>Опытная команда специалистов по всем направлениям.</p></div>
+      <div class="adv-card reveal d1"><div class="adv-icon">⚙️</div><h3>Профессиональное оборудование</h3><p>Профессиональное оборудование для монтажа систем.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="contacts">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Свяжитесь <span class="accent">с нами</span></h2>
+      <p class="section-sub">Ответим на все вопросы и рассчитаем стоимость работ.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>ООО «ГЕРМЕССТРОЙ»</h3>
+        <p>Директор: Литвишко Л.А. Пожарная безопасность, проектирование и строительство под ключ.</p>
+        <ul class="contact-list">
+          <li><span class="ic">📍</span><div><small>Юридический адрес</small><strong>352102, Краснодарский край, Тихорецкий р-н, ст-ца Терновская, ул. Молодёжная, 6а</strong></div></li>
+          <li><span class="ic">📞</span><div><small>Телефон</small><strong><a href="tel:+79189545994">8 918 95-45-94</a></strong></div></li>
+          <li><span class="ic">🏦</span><div><small>Банк</small><strong>АО «АЛЬФА-БАНК», БИК 044525593</strong></div></li>
+          <li><span class="ic">💳</span><div><small>Расчётный счёт</small><strong>40702810616410000131</strong></div></li>
+        </ul>
+      </div>
+      <form class="contact-form reveal d1" id="contactForm" novalidate>
+        <h3>Оставить заявку</h3>
+        <div class="form-group"><label for="name">Ваше имя *</label><input type="text" id="name" name="name" placeholder="Иван Иванович" required></div>
+        <div class="form-group"><label for="phone">Телефон *</label><input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required></div>
+        <div class="form-group"><label for="msg">Сообщение</label><textarea id="msg" name="msg" placeholder="Кратко опишите задачу..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Отправить заявку →</button>
+        <div class="form-success" id="formSuccess">✅ Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <strong>ООО «ГЕРМЕССТРОЙ»</strong> © 2026 — Пожарная безопасность и строительство
+    <div class="footer-links">
+      <a href="#services">Услуги</a>
+      <a href="#docs">Документы</a>
+      <a href="#clients">Клиенты</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    Краснодарский край, Тихорецкий район, ст-ца Терновская
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<script>
+(function() {
+  'use strict';
+
+  var progressBar = document.getElementById('progressBar');
+  var header = document.getElementById('header');
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  var toTop = document.getElementById('toTop');
+
+  function updateProgress() {
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var height = h.scrollHeight - h.clientHeight;
+    if (progressBar) progressBar.style.width = height > 0 ? (scrolled / height) * 100 + '%' : '0%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  function updateHeader() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 60);
+    if (toTop) toTop.classList.toggle('visible', window.scrollY > 500);
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+  if (burger && nav) {
+    burger.addEventListener('click', function() {
+      burger.classList.toggle('open');
+      nav.classList.toggle('open');
+    });
+    nav.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        burger.classList.remove('open');
+        nav.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', function(e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) {
+        burger.classList.remove('open');
+        nav.classList.remove('open');
+      }
+    });
+  }
+
+  // Reveal через IntersectionObserver + fallback
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el) { revealObserver.observe(el); });
+  } else {
+    // Fallback: показываем всё сразу
+    revealEls.forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  // Счётчики
+  if ('IntersectionObserver' in window) {
+    var counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var target = parseInt(el.dataset.count, 10);
+        if (isNaN(target)) return;
+        var duration = 1500;
+        var startTime = performance.now();
+        function tick(now) {
+          var progress = Math.min((now - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target);
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function(el) { counterObserver.observe(el); });
+  }
+
+  // Фильтр
+  var filterButtons = document.querySelectorAll('.filter button');
+  var serviceCards = document.querySelectorAll('.service-card');
+  filterButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterButtons.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      serviceCards.forEach(function(card) {
+        var match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  // Наверх
+  if (toTop) {
+    toTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Форма
+  var form = document.getElementById('contactForm');
+  var formSuccess = document.getElementById('formSuccess');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var phone = form.phone.value.trim();
+      if (name.length < 2) {
+        form.name.focus();
+        form.name.style.borderColor = '#ef4444';
+        setTimeout(function() { form.name.style.borderColor = ''; }, 1500);
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        form.phone.focus();
+        form.phone.style.borderColor = '#ef4444';
+        setTimeout(function() { form.phone.style.borderColor = ''; }, 1500);
+        return;
+      }
+      if (formSuccess) formSuccess.classList.add('visible');
+      form.reset();
+      setTimeout(function() { if (formSuccess) formSuccess.classList.remove('visible'); }, 5000);
+    });
+  }
+
+  // Бегущая строка
+  var marqueeTrack = document.getElementById('marqueeTrack');
+  if (marqueeTrack) {
+    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+  }
+
+  // Параллакс hero
+  var hero = document.querySelector('.hero');
+  if (hero && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', function(e) {
+      var rect = hero.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      hero.querySelectorAll('.hero-blob').forEach(function(blob, i) {
+        var factor = (i + 1) * 12;
+        blob.style.transform = 'translate(' + (x * factor) + 'px, ' + (y * factor) + 'px)';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -29,46 +29,49 @@
   button { font-family:inherit; cursor:pointer; border:none; background:none; }
   .container { max-width:1200px; margin:0 auto; padding:0 24px; }
 
-  /* Прогресс-бар */
   .progress-bar { position:fixed; top:0; left:0; height:3px; width:0%;
     background:linear-gradient(90deg, var(--primary), var(--accent));
     z-index:1000; transition:width .1s linear; }
 
   /* HEADER */
   .header { position:fixed; top:0; left:0; right:0; z-index:100;
-    padding:16px 0; transition:var(--transition);
+    padding:14px 0; transition:var(--transition);
     background:rgba(15,23,42,.9);
     border-bottom:1px solid rgba(255,255,255,.08); }
   @supports (backdrop-filter:blur(14px)) {
-    .header { background:rgba(15,23,42,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .header { background:rgba(15,23,42,.58); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
   }
-  .header.scrolled { padding:10px 0; background:rgba(15,23,42,.88);
+  .header.scrolled { padding:10px 0; background:rgba(15,23,42,.9);
     box-shadow:0 4px 24px rgba(0,0,0,.25); }
   .header-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; }
-  .logo { display:flex; align-items:center; gap:12px; color:#fff; }
-  .logo-mark { width:44px; height:44px; border-radius:12px; flex-shrink:0;
-    background:linear-gradient(135deg, var(--primary), var(--accent));
-    display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:1rem; color:#fff;
-    box-shadow:0 4px 16px rgba(14,165,233,.4); transition:transform var(--transition); }
-  .logo:hover .logo-mark { transform:rotate(-8deg) scale(1.05); }
-  .logo-text strong { display:block; font-size:1.05rem; letter-spacing:.3px; line-height:1.2; }
-  .logo-text span { font-size:.72rem; color:#94a3b8; letter-spacing:.4px; }
-  .nav { display:flex; gap:28px; align-items:center; }
-  .nav a { color:#e2e8f0; font-size:.92rem; font-weight:500;
-    position:relative; padding:4px 0; transition:color var(--transition); }
+  .logo { display:flex; align-items:center; gap:14px; color:#fff; }
+  .logo-mark { width:64px; height:64px; border-radius:14px; flex-shrink:0;
+    overflow:hidden; border:2px solid rgba(255,255,255,.22);
+    background:#0b1220;
+    box-shadow:0 6px 20px rgba(14,165,233,.4);
+    transition:transform var(--transition), width var(--transition), height var(--transition); }
+  .logo-mark img { width:100%; height:100%; object-fit:cover; }
+  .logo:hover .logo-mark { transform:rotate(-6deg) scale(1.05); }
+  .logo-text strong { display:block; font-size:1.22rem; letter-spacing:.3px; line-height:1.15; }
+  .logo-text span { font-size:.78rem; color:#94a3b8; letter-spacing:.4px; }
+  .header.scrolled .logo-mark { width:54px; height:54px; }
+  .header.scrolled .logo-text strong { font-size:1.08rem; }
+
+  .nav { display:flex; gap:22px; align-items:center; }
+  .nav a { color:#e2e8f0; font-size:.9rem; font-weight:500;
+    position:relative; padding:4px 0; transition:color var(--transition); white-space:nowrap; }
   .nav a::after { content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px;
     background:linear-gradient(90deg, var(--primary), var(--accent)); transition:width var(--transition); }
   .nav a:hover { color:#fff; }
   .nav a:hover::after { width:100%; }
-  .nav .nav-phone { padding:8px 18px; border-radius:10px;
+  .nav .nav-phone { padding:9px 18px; border-radius:10px;
     background:linear-gradient(135deg, var(--accent), var(--accent-dark));
     color:#fff; font-weight:600; font-size:.88rem;
     box-shadow:0 4px 14px rgba(249,115,22,.35);
     transition:transform var(--transition), box-shadow var(--transition); }
   .nav .nav-phone::after { display:none; }
   .nav .nav-phone:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(249,115,22,.5); }
-  .burger { display:none; width:44px; height:44px; border-radius:10px;
+  .burger { display:none; width:46px; height:46px; border-radius:10px;
     background:rgba(255,255,255,.08); position:relative;
     align-items:center; justify-content:center; flex-direction:column; gap:5px; }
   .burger span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; transition:var(--transition); }
@@ -78,7 +81,7 @@
 
   /* HERO */
   .hero { position:relative; min-height:100vh; display:flex; align-items:center;
-    padding:140px 0 80px; overflow:hidden;
+    padding:150px 0 80px; overflow:hidden;
     background:linear-gradient(135deg, #0b1220 0%, #122234 50%, #1a0f0a 100%);
     color:#fff; }
   .hero::before { content:""; position:absolute; inset:0;
@@ -106,16 +109,46 @@
     0%,100% { transform:translate(0,0) scale(1); }
     50% { transform:translate(30px,-40px) scale(1.1); }
   }
-  .hero-content { position:relative; z-index:2; max-width:820px; }
+  .hero-inner { position:relative; z-index:2; display:flex; flex-direction:column;
+    align-items:center; text-align:center; gap:26px; }
+
+  /* КРУПНЫЙ ЛОГОТИП + НАЗВАНИЕ НАД НИМ */
+  .hero-brand { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .hero-brand-caption {
+    font-size:clamp(1.35rem, 3vw, 2.15rem);
+    font-weight:800;
+    letter-spacing:1.2px;
+    color:#fff;
+    text-transform:uppercase;
+    margin:0;
+    text-shadow:0 4px 24px rgba(0,0,0,.5);
+    line-height:1.2;
+  }
+  .hero-brand-caption .q { color:#fbbf24; }
+  .hero-brand-box {
+    width:clamp(260px, 32vw, 420px);
+    padding:12px;
+    border-radius:28px;
+    background:rgba(255,255,255,.07);
+    border:1.5px solid rgba(255,255,255,.18);
+    box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(14,165,233,.2) inset;
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    transition:transform var(--transition), box-shadow var(--transition);
+  }
+  .hero-brand-box:hover { transform:translateY(-4px);
+    box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(249,115,22,.3) inset; }
+  .hero-brand-box img { width:100%; border-radius:18px; display:block; }
+
+  .hero-content { max-width:820px; }
   .badge { display:inline-flex; align-items:center; gap:8px;
-    padding:8px 16px; border-radius:30px; font-size:.82rem; font-weight:600;
+    padding:8px 18px; border-radius:30px; font-size:.82rem; font-weight:600;
     background:rgba(14,165,233,.15); border:1px solid rgba(14,165,233,.4);
-    color:#7dd3fc; margin-bottom:24px; letter-spacing:.3px; }
+    color:#7dd3fc; margin-bottom:18px; letter-spacing:.3px; }
   .badge::before { content:""; width:8px; height:8px; border-radius:50%;
     background:#22c55e; box-shadow:0 0 12px #22c55e; animation:pulse 2s infinite; }
   @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(1.3); } }
-  .hero h1 { font-size:clamp(2rem, 5.5vw, 3.8rem); font-weight:800; line-height:1.1;
-    letter-spacing:-1px; margin-bottom:22px; }
+  .hero h1 { font-size:clamp(2rem, 5vw, 3.4rem); font-weight:800; line-height:1.1;
+    letter-spacing:-1px; margin-bottom:16px; }
   .hero h1 .grad { color:#fbbf24; }
   @supports (background-clip:text) or (-webkit-background-clip:text) {
     .hero h1 .grad {
@@ -123,8 +156,8 @@
       -webkit-background-clip:text; background-clip:text; color:transparent;
     }
   }
-  .hero p { font-size:clamp(1rem, 1.4vw, 1.15rem); color:#cbd5e1; max-width:640px; margin-bottom:36px; }
-  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .hero p { font-size:clamp(1rem, 1.4vw, 1.12rem); color:#cbd5e1; max-width:680px; margin:0 auto 28px; }
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
   .btn { display:inline-flex; align-items:center; gap:10px;
     padding:15px 30px; border-radius:12px; font-weight:600; font-size:.95rem;
     transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
@@ -132,11 +165,85 @@
   .btn-primary { background:linear-gradient(135deg, var(--accent), var(--accent-dark));
     color:#fff; box-shadow:0 10px 28px rgba(249,115,22,.4); }
   .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(249,115,22,.55); }
+  .btn-primary:disabled { opacity:.7; cursor:not-allowed; transform:none; }
   .btn-outline { border:1.5px solid rgba(125,211,252,.5); color:#bae6fd; background:rgba(14,165,233,.08); }
   .btn-outline:hover { background:rgba(14,165,233,.18); transform:translateY(-3px); }
 
+  /* БЛОК "ЧЕМ ЗАНИМАЕМСЯ" — КРУПНЫЕ ФОТО */
+  .works-block { position:relative; z-index:2; width:100%; margin-top:22px;
+    padding-top:36px; border-top:1px solid rgba(255,255,255,.12); }
+  .works-head { text-align:center; margin-bottom:28px; }
+  .works-head h2 { font-size:clamp(1.5rem, 3.2vw, 2.2rem); font-weight:800;
+    color:#fff; margin-bottom:8px; letter-spacing:-.3px; }
+  .works-head h2 span {
+    color:#fbbf24;
+  }
+  .works-head p { color:#94a3b8; font-size:.95rem; max-width:640px; margin:0 auto; }
+
+  .works-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:22px;
+  }
+  .work-cell {
+    position:relative;
+    aspect-ratio:4 / 3;
+    border-radius:20px;
+    overflow:hidden;
+    background:linear-gradient(135deg, rgba(14,165,233,.16), rgba(249,115,22,.14));
+    border:1.5px solid rgba(255,255,255,.16);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    cursor:zoom-in;
+  }
+  .work-cell:hover {
+    transform:translateY(-6px) scale(1.015);
+    box-shadow:0 22px 44px rgba(0,0,0,.5);
+    border-color:rgba(249,115,22,.7);
+  }
+  .work-placeholder { position:relative; z-index:0; text-align:center; padding:16px;
+    color:#cbd5e1; font-size:.9rem; line-height:1.35; pointer-events:none; }
+  .work-placeholder .ph-icon { font-size:2rem; display:block; margin-bottom:6px; opacity:.85; }
+  .work-placeholder .ph-num { display:inline-block; margin-top:6px; padding:3px 10px;
+    border-radius:12px; background:rgba(0,0,0,.3); font-size:.75rem; color:#94a3b8; }
+  .work-cell img {
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; z-index:1;
+    transition:transform .55s ease;
+  }
+  .work-cell:hover img { transform:scale(1.07); }
+  .work-cell.has-img .work-placeholder { display:none; }
+
+  .work-overlay {
+    position:absolute; inset:0; z-index:2;
+    background:linear-gradient(to top, rgba(5,10,18,.78) 0%, rgba(5,10,18,.15) 42%, transparent 70%);
+    opacity:0; transition:opacity var(--transition); pointer-events:none;
+  }
+  .work-cell:hover .work-overlay { opacity:1; }
+
+  .work-tag {
+    position:absolute; top:12px; left:12px; z-index:3;
+    padding:5px 12px; border-radius:20px;
+    background:rgba(0,0,0,.55);
+    border:1px solid rgba(255,255,255,.22);
+    color:#fff; font-size:.74rem; font-weight:700; letter-spacing:.6px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .work-zoom {
+    position:absolute; right:12px; bottom:12px; z-index:3;
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(249,115,22,.9);
+    color:#fff; font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transform:translateY(8px);
+    transition:opacity var(--transition), transform var(--transition);
+    pointer-events:none;
+  }
+  .work-cell:hover .work-zoom { opacity:1; transform:translateY(0); }
+
   /* STATS */
-  .stats { position:relative; z-index:3; margin-top:-60px; padding-bottom:40px; }
+  .stats { position:relative; z-index:3; margin-top:-50px; padding-bottom:40px; }
   .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
     gap:20px; background:#fff; border-radius:20px; padding:36px 28px; box-shadow:var(--shadow-lg); }
   .stat { text-align:center; }
@@ -155,17 +262,13 @@
   .section-title .accent { color:var(--accent); }
   .section-sub { color:var(--muted); max-width:620px; margin:0 auto; font-size:1rem; }
 
-  /* REVEAL — прогрессивное улучшение! */
-  /* По умолчанию (без JS) всё видно */
   .reveal { transition:opacity .7s ease, transform .7s ease; }
-  /* Скрываем только если JS активен */
   html.js-ready .reveal { opacity:0; transform:translateY(36px); }
   html.js-ready .reveal.visible { opacity:1; transform:translateY(0); }
   html.js-ready .reveal.d1 { transition-delay:.08s; }
   html.js-ready .reveal.d2 { transition-delay:.16s; }
   html.js-ready .reveal.d3 { transition-delay:.24s; }
 
-  /* FILTER */
   .filter { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:40px; }
   .filter button { padding:10px 22px; border-radius:30px; font-size:.88rem; font-weight:600;
     color:var(--muted); background:#fff; border:1.5px solid var(--border); transition:var(--transition); }
@@ -173,7 +276,6 @@
   .filter button.active { background:linear-gradient(135deg, var(--primary), var(--primary-dark));
     color:#fff; border-color:transparent; box-shadow:0 6px 18px rgba(14,165,233,.35); }
 
-  /* SERVICES */
   .services-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:18px; }
   .service-card { background:#fff; border-radius:var(--radius); padding:24px 22px;
     box-shadow:var(--shadow-sm); border:1px solid var(--border);
@@ -192,7 +294,6 @@
   .service-card:hover .service-icon { transform:scale(1.1) rotate(-5deg); }
   .service-card p { font-size:.93rem; font-weight:500; line-height:1.45; }
 
-  /* DOCS */
   .docs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:22px; }
   .doc-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
     border-radius:var(--radius); padding:30px 26px;
@@ -207,7 +308,6 @@
     font-size:.8rem; font-weight:600; color:#7dd3fc;
     background:rgba(14,165,233,.15); border:1px solid rgba(14,165,233,.4); }
 
-  /* CLIENTS */
   .marquee { overflow:hidden; position:relative; padding:10px 0;
     -webkit-mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
     mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
@@ -221,7 +321,6 @@
   .client-chip:hover { transform:translateY(-3px); border-color:var(--accent); color:var(--accent); }
   .clients-note { text-align:center; margin-top:26px; color:var(--muted); font-size:.9rem; font-style:italic; }
 
-  /* ADVANTAGES */
   .adv-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
   .adv-card { background:#fff; border-radius:var(--radius); padding:32px 26px;
     box-shadow:var(--shadow-sm); border:1px solid var(--border);
@@ -237,7 +336,7 @@
 
   /* CONTACT */
   .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
-  .contact-info h3 { font-size:1.4rem; margin-bottom:14px; color:#fff; }
+  .contact-info h3 { font-size:1.35rem; margin-bottom:14px; color:#fff; }
   .contact-info > p { color:#94a3b8; margin-bottom:26px; }
   .contact-list { list-style:none; display:flex; flex-direction:column; gap:16px; }
   .contact-list li { display:flex; gap:14px; align-items:flex-start;
@@ -251,6 +350,7 @@
   .contact-list small { display:block; font-size:.72rem; color:#64748b; text-transform:uppercase;
     letter-spacing:.5px; margin-bottom:2px; }
   .contact-list strong { font-size:.92rem; color:#e2e8f0; font-weight:500; word-break:break-word; }
+  .contact-list strong a:hover { color:#7dd3fc; text-decoration:underline; }
   .contact-form { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
     border-radius:var(--radius); padding:32px 28px; }
   .contact-form h3 { font-size:1.2rem; margin-bottom:20px; color:#fff; }
@@ -263,19 +363,40 @@
   .form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--primary); background:rgba(255,255,255,.1); }
   .form-group input::placeholder, .form-group textarea::placeholder { color:#64748b; }
   .form-group textarea { resize:vertical; min-height:100px; }
+
+  .form-consent { display:flex; gap:10px; align-items:flex-start;
+    font-size:.82rem; color:#94a3b8; margin-bottom:16px; line-height:1.45; }
+  .form-consent input[type="checkbox"] { width:18px; height:18px; flex-shrink:0;
+    margin-top:2px; accent-color:var(--accent); cursor:pointer; }
+  .form-consent label { cursor:pointer; }
+  .form-consent a { color:#7dd3fc; text-decoration:underline; }
+  .form-consent a:hover { color:#fbbf24; }
+  .form-consent.error { color:#fca5a5; }
+
   .contact-form .btn { width:100%; justify-content:center; }
   .form-success { display:none; margin-top:14px; padding:12px 16px; border-radius:10px;
     background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.4);
     color:#86efac; font-size:.88rem; text-align:center; }
   .form-success.visible { display:block; }
+  .form-error { display:none; margin-top:14px; padding:12px 16px; border-radius:10px;
+    background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.4);
+    color:#fca5a5; font-size:.88rem; text-align:center; }
+  .form-error.visible { display:block; }
 
   /* FOOTER */
   footer { background:#0a1018; color:#64748b; padding:36px 0 28px;
     border-top:3px solid var(--accent); text-align:center; font-size:.85rem; }
   footer strong { color:#cbd5e1; }
+  .footer-logo { width:54px; height:54px; margin:0 auto 12px; border-radius:12px;
+    overflow:hidden; border:1.5px solid rgba(255,255,255,.18); background:#0b1220; }
+  .footer-logo img { width:100%; height:100%; object-fit:cover; }
   footer .footer-links { display:flex; gap:20px; justify-content:center; margin:16px 0; flex-wrap:wrap; }
   footer .footer-links a { color:#94a3b8; transition:color var(--transition); }
   footer .footer-links a:hover { color:var(--accent); }
+  footer .footer-email { margin-top:6px; }
+  footer .footer-email a { color:#7dd3fc; transition:color var(--transition); }
+  footer .footer-email a:hover { color:var(--accent); text-decoration:underline; }
+  footer .footer-rights { margin-top:10px; font-size:.78rem; color:#475569; }
 
   /* TO TOP */
   .to-top { position:fixed; right:24px; bottom:24px; z-index:90;
@@ -288,7 +409,43 @@
   .to-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
   .to-top:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(14,165,233,.55); }
 
+  /* LIGHTBOX */
+  .lightbox { position:fixed; inset:0; z-index:2000; background:rgba(4,9,16,.94);
+    display:none; align-items:center; justify-content:center; padding:32px 20px; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:92vw; max-height:84vh; border-radius:14px;
+    box-shadow:0 24px 70px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.18);
+    cursor:default; }
+  .lightbox-close { position:absolute; top:18px; right:22px; width:48px; height:48px;
+    border-radius:12px; background:rgba(255,255,255,.14); color:#fff; font-size:1.8rem;
+    line-height:1; display:flex; align-items:center; justify-content:center;
+    transition:background var(--transition), transform var(--transition); }
+  .lightbox-close:hover { background:rgba(249,115,22,.7); transform:scale(1.06); }
+  .lightbox-hint { position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+    color:#94a3b8; font-size:.8rem; background:rgba(0,0,0,.4); padding:6px 14px;
+    border-radius:20px; }
+
+  /* МОДАЛКА ПОЛИТИКИ */
+  .modal { position:fixed; inset:0; z-index:2500; background:rgba(4,9,16,.92);
+    display:none; align-items:center; justify-content:center; padding:20px; }
+  .modal.open { display:flex; }
+  .modal-box { background:#0f172a; border:1px solid rgba(255,255,255,.15);
+    border-radius:18px; max-width:640px; width:100%; max-height:84vh;
+    overflow-y:auto; padding:28px; color:#cbd5e1; position:relative; }
+  .modal-box h3 { color:#fff; margin-bottom:14px; font-size:1.2rem; padding-right:40px; }
+  .modal-box h4 { color:#fbbf24; font-size:.95rem; margin:16px 0 6px; }
+  .modal-box p { font-size:.88rem; margin-bottom:10px; }
+  .modal-box ul { margin:8px 0 12px 18px; font-size:.88rem; }
+  .modal-box li { margin-bottom:6px; }
+  .modal-close { position:absolute; top:14px; right:14px; width:40px; height:40px;
+    border-radius:10px; background:rgba(255,255,255,.1); color:#fff; font-size:1.4rem;
+    display:flex; align-items:center; justify-content:center; }
+  .modal-close:hover { background:rgba(249,115,22,.6); }
+
   /* RESPONSIVE */
+  @media (max-width:1100px) {
+    .works-grid { grid-template-columns:repeat(2, 1fr); }
+  }
   @media (max-width:960px) { .contact-grid { grid-template-columns:1fr; } }
   @media (max-width:820px) {
     .nav { position:fixed; top:0; right:-100%; width:min(320px, 85vw); height:100vh;
@@ -301,18 +458,28 @@
     .nav a::after { display:none; }
     .nav .nav-phone { margin-top:14px; width:100%; text-align:center; justify-content:center; }
     .burger { display:flex; }
-    .hero { min-height:auto; padding:120px 0 70px; }
+    .logo-mark { width:54px; height:54px; }
+    .logo-text strong { font-size:1.02rem; }
+    .logo-text span { font-size:.7rem; }
+    .hero { min-height:auto; padding:130px 0 70px; }
+    .hero-brand-box { width:clamp(220px, 62vw, 320px); }
     .stats { margin-top:-40px; }
     .stats-grid { padding:28px 20px; gap:14px; }
     .section { padding:64px 0; }
     .section-head { margin-bottom:40px; }
     .to-top { right:16px; bottom:16px; width:44px; height:44px; }
   }
+  @media (max-width:680px) {
+    .works-grid { grid-template-columns:1fr; gap:16px; }
+    .work-cell { aspect-ratio:4 / 3; }
+  }
   @media (max-width:520px) {
     .container { padding:0 16px; }
-    .hero { padding:110px 0 60px; }
-    .hero-actions { flex-direction:column; }
+    .hero { padding:120px 0 60px; }
+    .hero-actions { flex-direction:column; width:100%; }
     .hero-actions .btn { width:100%; justify-content:center; }
+    .hero-brand-box { width:clamp(200px, 70vw, 280px); padding:9px; }
+    .hero-brand-caption { letter-spacing:.6px; }
     .stats-grid { grid-template-columns:repeat(2, 1fr); }
     .services-grid { grid-template-columns:1fr; }
     .adv-grid { grid-template-columns:1fr; }
@@ -331,19 +498,21 @@
 <header class="header" id="header">
   <div class="container header-inner">
     <a href="#top" class="logo">
-      <div class="logo-mark">ГС</div>
+      <div class="logo-mark">
+        <img src="logo.jpg" alt="ООО «ГЕРМЕССТРОЙ»">
+      </div>
       <div class="logo-text">
-        <strong>ГЕРМЕССТРОЙ</strong>
+        <strong>ООО «ГЕРМЕССТРОЙ»</strong>
         <span>Пожарная безопасность • Строительство</span>
       </div>
     </a>
     <nav class="nav" id="nav">
+      <a href="#works">Чем занимаемся</a>
       <a href="#services">Услуги</a>
       <a href="#docs">Документы</a>
       <a href="#clients">Клиенты</a>
-      <a href="#advantages">Преимущества</a>
       <a href="#contacts">Контакты</a>
-      <a href="tel:+79189545994" class="nav-phone">📞 8 918 95-45-94</a>
+      <a href="tel:+79189548594" class="nav-phone">📞 8 918 954-85-94</a>
     </nav>
     <button class="burger" id="burger" aria-label="Меню">
       <span></span><span></span><span></span>
@@ -357,14 +526,106 @@
   <div class="hero-blob b2"></div>
   <div class="hero-blob b3"></div>
   <div class="container">
-    <div class="hero-content">
-      <span class="badge">ООО «ГЕРМЕССТРОЙ» — работаем по всему Краснодарскому краю</span>
-      <h1>Пожарная безопасность<br>и строительство <span class="grad">под ключ</span></h1>
-      <p>Полный комплекс работ: от расчёта пожарных рисков и проектирования до монтажа, обслуживания и сдачи объектов в МЧС (госпожнадзор).</p>
-      <div class="hero-actions">
-        <a href="#contacts" class="btn btn-primary">Обсудить проект →</a>
-        <a href="#services" class="btn btn-outline">Все услуги</a>
+    <div class="hero-inner">
+
+      <!-- НАЗВАНИЕ НАД ЛОГОТИПОМ + КРУПНЫЙ ЛОГОТИП -->
+      <div class="hero-brand">
+        <h2 class="hero-brand-caption">ООО <span class="q">«</span>ГЕРМЕССТРОЙ<span class="q">»</span></h2>
+        <div class="hero-brand-box">
+          <img src="logo.jpg" alt="Логотип ООО «ГЕРМЕССТРОЙ»">
+        </div>
       </div>
+
+      <div class="hero-content">
+        <span class="badge">Работаем по всему Краснодарскому краю</span>
+        <h1>Пожарная безопасность<br>и строительство <span class="grad">под ключ</span></h1>
+        <p>Полный комплекс работ: от расчёта пожарных рисков и проектирования до монтажа, обслуживания и сдачи объектов в МЧС (госпожнадзор).</p>
+        <div class="hero-actions">
+          <a href="#contacts" class="btn btn-primary">Обсудить проект →</a>
+          <a href="#services" class="btn btn-outline">Все услуги</a>
+        </div>
+      </div>
+
+      <!-- ЧЕМ ЗАНИМАЕМСЯ — 10 КРУПНЫХ ФОТО -->
+      <div class="works-block" id="works">
+        <div class="works-head">
+          <h2><span>Чем занимаемся</span></h2>
+          <p>Основные направления деятельности — нажмите на фото, чтобы увеличить</p>
+        </div>
+        <div class="works-grid">
+          <div class="work-cell" data-work="1">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 1</span></div>
+            <img src="work1.jpg" alt="Выполненная работа 1" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">01</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="2">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 2</span></div>
+            <img src="work2.jpg" alt="Выполненная работа 2" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">02</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="3">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 3</span></div>
+            <img src="work3.jpg" alt="Выполненная работа 3" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">03</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="4">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 4</span></div>
+            <img src="work4.jpg" alt="Выполненная работа 4" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">04</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="5">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 5</span></div>
+            <img src="work5.jpg" alt="Выполненная работа 5" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">05</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="6">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 6</span></div>
+            <img src="work6.jpg" alt="Выполненная работа 6" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">06</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="7">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 7</span></div>
+            <img src="work7.jpg" alt="Выполненная работа 7" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">07</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="8">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 8</span></div>
+            <img src="work8.jpg" alt="Выполненная работа 8" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">08</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="9">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 9</span></div>
+            <img src="work9.jpg" alt="Выполненная работа 9" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">09</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+          <div class="work-cell" data-work="10">
+            <div class="work-placeholder"><span class="ph-icon">📷</span>Фото работы<span class="ph-num">№ 10</span></div>
+            <img src="work10.jpg" alt="Выполненная работа 10" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <div class="work-overlay"></div>
+            <span class="work-tag">10</span>
+            <span class="work-zoom">🔍</span>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -502,21 +763,44 @@
     <div class="contact-grid">
       <div class="contact-info reveal">
         <h3>ООО «ГЕРМЕССТРОЙ»</h3>
-        <p>Директор: Литвишко Л.А. Пожарная безопасность, проектирование и строительство под ключ.</p>
+        <p>Пожарная безопасность, проектирование и строительство под ключ.</p>
         <ul class="contact-list">
-          <li><span class="ic">📍</span><div><small>Юридический адрес</small><strong>352102, Краснодарский край, Тихорецкий р-н, ст-ца Терновская, ул. Молодёжная, 6а</strong></div></li>
-          <li><span class="ic">📞</span><div><small>Телефон</small><strong><a href="tel:+79189545994">8 918 95-45-94</a></strong></div></li>
+          <li><span class="ic">📍</span><div><small>Юридический адрес</small><strong>352102, Краснодарский край, Тихорецкий р-н, ст-ца Терновская, ул. Западная, 55</strong></div></li>
+          <li><span class="ic">📞</span><div><small>Телефон</small><strong><a href="tel:+79189548594">8 918 954-85-94</a></strong></div></li>
+          <li><span class="ic">✉️</span><div><small>Электронная почта</small><strong><a href="mailto:ooogermes-stroj@yandex.ru">ooogermes-stroj@yandex.ru</a></strong></div></li>
           <li><span class="ic">🏦</span><div><small>Банк</small><strong>АО «АЛЬФА-БАНК», БИК 044525593</strong></div></li>
           <li><span class="ic">💳</span><div><small>Расчётный счёт</small><strong>40702810616410000131</strong></div></li>
         </ul>
       </div>
+
       <form class="contact-form reveal d1" id="contactForm" novalidate>
         <h3>Оставить заявку</h3>
-        <div class="form-group"><label for="name">Ваше имя *</label><input type="text" id="name" name="name" placeholder="Иван Иванович" required></div>
-        <div class="form-group"><label for="phone">Телефон *</label><input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required></div>
-        <div class="form-group"><label for="msg">Сообщение</label><textarea id="msg" name="msg" placeholder="Кратко опишите задачу..."></textarea></div>
-        <button type="submit" class="btn btn-primary">Отправить заявку →</button>
-        <div class="form-success" id="formSuccess">✅ Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.</div>
+
+        <div class="form-group">
+          <label for="name">Ваше имя *</label>
+          <input type="text" id="name" name="name" placeholder="Иван Иванович" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-group">
+          <label for="msg">Сообщение</label>
+          <textarea id="msg" name="msg" placeholder="Кратко опишите задачу..."></textarea>
+        </div>
+
+        <div class="form-consent" id="consentWrap">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">
+            Я даю согласие на обработку персональных данных и подтверждаю, что ознакомлен(а) с
+            <a href="#" id="privacyOpen">Политикой конфиденциальности</a>.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Отправить заявку →</button>
+
+        <div class="form-success" id="formSuccess">✅ Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.</div>
+        <div class="form-error" id="formError">⚠️ Не удалось отправить заявку. Попробуйте ещё раз или напишите на ooogermes-stroj@yandex.ru</div>
       </form>
     </div>
   </div>
@@ -524,23 +808,88 @@
 
 <footer>
   <div class="container">
+    <div class="footer-logo">
+      <img src="logo.jpg" alt="ООО «ГЕРМЕССТРОЙ»">
+    </div>
     <strong>ООО «ГЕРМЕССТРОЙ»</strong> © 2026 — Пожарная безопасность и строительство
     <div class="footer-links">
+      <a href="#works">Чем занимаемся</a>
       <a href="#services">Услуги</a>
       <a href="#docs">Документы</a>
       <a href="#clients">Клиенты</a>
-      <a href="#advantages">Преимущества</a>
       <a href="#contacts">Контакты</a>
+      <a href="#" id="privacyOpenFooter">Политика конфиденциальности</a>
     </div>
-    Краснодарский край, Тихорецкий район, ст-ца Терновская
+    <div class="footer-email">
+      <a href="mailto:ooogermes-stroj@yandex.ru">ooogermes-stroj@yandex.ru</a>
+    </div>
+    Краснодарский край, Тихорецкий район, ст-ца Терновская, ул. Западная, 55
+    <div class="footer-rights">Все права защищены.</div>
   </div>
 </footer>
 
 <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
 
+<!-- Лайтбокс -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+  <img src="" alt="Увеличенное фото" id="lightboxImg">
+  <div class="lightbox-hint">Нажмите ×, кликните по фону или Esc, чтобы закрыть</div>
+</div>
+
+<!-- МОДАЛКА ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
+<div class="modal" id="privacyModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <button class="modal-close" id="privacyClose" aria-label="Закрыть">×</button>
+    <h3 id="privacyTitle">Политика конфиденциальности</h3>
+
+    <p>Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных пользователей сайта ООО «ГЕРМЕССТРОЙ» (далее — Оператор).</p>
+
+    <h4>1. Общие положения</h4>
+    <p>Используя форму обратной связи на сайте, пользователь подтверждает согласие с условиями настоящей Политики и даёт согласие на обработку своих персональных данных.</p>
+
+    <h4>2. Какие данные мы собираем</h4>
+    <ul>
+      <li>имя, указанное в форме;</li>
+      <li>номер телефона;</li>
+      <li>текст сообщения (по желанию).</li>
+    </ul>
+
+    <h4>3. Цели обработки</h4>
+    <p>Персональные данные используются исключительно для связи с пользователем по его заявке, консультирования и расчёта стоимости работ. Данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+
+    <h4>4. Хранение и защита</h4>
+    <p>Оператор принимает необходимые организационные и технические меры для защиты персональных данных от неправомерного доступа, изменения, раскрытия или уничтожения.</p>
+
+    <h4>5. Права пользователя</h4>
+    <p>Пользователь вправе запросить информацию об обработке своих данных, потребовать их уточнения, блокирования или удаления, направив обращение на электронную почту: <a href="mailto:ooogermes-stroj@yandex.ru" style="color:#7dd3fc;">ooogermes-stroj@yandex.ru</a>.</p>
+
+    <h4>6. Заключительные положения</h4>
+    <p>Оператор вправе вносить изменения в настоящую Политику. Актуальная версия всегда доступна на данной странице. Все материалы сайта охраняются законодательством об авторском праве. <strong>Все права защищены.</strong></p>
+
+    <p style="margin-top:14px; color:#64748b; font-size:.8rem;">ООО «ГЕРМЕССТРОЙ», 352102, Краснодарский край, Тихорецкий р-н, ст-ца Терновская, ул. Западная, 55.</p>
+  </div>
+</div>
+
 <script>
 (function() {
   'use strict';
+
+  /* =========================================================
+     НАСТРОЙКИ ОТПРАВКИ ЗАЯВОК
+     =========================================================
+     1) Почта: FormSubmit (бесплатно, без сервера).
+        При первой отправке на ooogermes-stroj@yandex.ru придёт
+        письмо с кнопкой подтверждения — нажмите её один раз.
+     2) MAX: вставьте сюда ваш webhook / Bot API URL.
+        Пока поле пустое — уведомления в MAX просто не отправляются.
+     ========================================================= */
+  var CONFIG = {
+    EMAIL: 'ooogermes-stroj@yandex.ru',
+    FORM_ENDPOINT: 'https://formsubmit.co/ajax/ooogermes-stroj@yandex.ru',
+    MAX_WEBHOOK_URL: '',
+    MAX_API_URL: ''
+  };
 
   var progressBar = document.getElementById('progressBar');
   var header = document.getElementById('header');
@@ -583,7 +932,6 @@
     });
   }
 
-  // Reveal через IntersectionObserver + fallback
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function(entries) {
@@ -596,11 +944,9 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function(el) { revealObserver.observe(el); });
   } else {
-    // Fallback: показываем всё сразу
     revealEls.forEach(function(el) { el.classList.add('visible'); });
   }
 
-  // Счётчики
   if ('IntersectionObserver' in window) {
     var counterObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
@@ -624,7 +970,6 @@
     document.querySelectorAll('[data-count]').forEach(function(el) { counterObserver.observe(el); });
   }
 
-  // Фильтр
   var filterButtons = document.querySelectorAll('.filter button');
   var serviceCards = document.querySelectorAll('.service-card');
   filterButtons.forEach(function(btn) {
@@ -639,21 +984,139 @@
     });
   });
 
-  // Наверх
   if (toTop) {
     toTop.addEventListener('click', function() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
-  // Форма
+  var marqueeTrack = document.getElementById('marqueeTrack');
+  if (marqueeTrack) {
+    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+  }
+
+  var hero = document.querySelector('.hero');
+  if (hero && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', function(e) {
+      var rect = hero.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      hero.querySelectorAll('.hero-blob').forEach(function(blob, i) {
+        var factor = (i + 1) * 12;
+        blob.style.transform = 'translate(' + (x * factor) + 'px, ' + (y * factor) + 'px)';
+      });
+    });
+  }
+
+  /* ===== Лайтбокс ===== */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lightboxImg) setTimeout(function() { lightboxImg.src = ''; }, 200);
+  }
+  document.querySelectorAll('.work-cell').forEach(function(cell) {
+    cell.addEventListener('click', function() {
+      var img = cell.querySelector('img');
+      if (img && img.complete && img.naturalWidth > 0) openLightbox(img.src);
+    });
+  });
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  /* ===== Модалка политики ===== */
+  var privacyModal = document.getElementById('privacyModal');
+  var privacyClose = document.getElementById('privacyClose');
+  var privacyOpen = document.getElementById('privacyOpen');
+  var privacyOpenFooter = document.getElementById('privacyOpenFooter');
+
+  function openPrivacy(e) {
+    if (e) e.preventDefault();
+    if (privacyModal) {
+      privacyModal.classList.add('open');
+      privacyModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closePrivacy() {
+    if (privacyModal) {
+      privacyModal.classList.remove('open');
+      privacyModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  }
+  if (privacyOpen) privacyOpen.addEventListener('click', openPrivacy);
+  if (privacyOpenFooter) privacyOpenFooter.addEventListener('click', openPrivacy);
+  if (privacyClose) privacyClose.addEventListener('click', closePrivacy);
+  if (privacyModal) {
+    privacyModal.addEventListener('click', function(e) {
+      if (e.target === privacyModal) closePrivacy();
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      closePrivacy();
+    }
+  });
+
+  /* ===== Отправка в MAX ===== */
+  function sendToMax(text) {
+    var url = CONFIG.MAX_WEBHOOK_URL || CONFIG.MAX_API_URL;
+    if (!url) return Promise.resolve(false);
+    var body;
+    if (CONFIG.MAX_API_URL && !CONFIG.MAX_WEBHOOK_URL) {
+      body = JSON.stringify({ text: text });
+    } else {
+      body = JSON.stringify({ text: text, source: 'site-germesstroy' });
+    }
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body
+    }).then(function(r) { return r.ok; }).catch(function() { return false; });
+  }
+
+  /* ===== Форма заявки ===== */
   var form = document.getElementById('contactForm');
   var formSuccess = document.getElementById('formSuccess');
+  var formError = document.getElementById('formError');
+  var submitBtn = document.getElementById('submitBtn');
+  var consent = document.getElementById('consent');
+  var consentWrap = document.getElementById('consentWrap');
+
+  function showError(msg) {
+    if (!formError) return;
+    if (msg) formError.textContent = msg;
+    formError.classList.add('visible');
+    setTimeout(function() { formError.classList.remove('visible'); }, 6000);
+  }
+
   if (form) {
     form.addEventListener('submit', function(e) {
       e.preventDefault();
+
       var name = form.name.value.trim();
       var phone = form.phone.value.trim();
+      var msg = form.msg.value.trim();
+
       if (name.length < 2) {
         form.name.focus();
         form.name.style.borderColor = '#ef4444';
@@ -666,29 +1129,63 @@
         setTimeout(function() { form.phone.style.borderColor = ''; }, 1500);
         return;
       }
-      if (formSuccess) formSuccess.classList.add('visible');
-      form.reset();
-      setTimeout(function() { if (formSuccess) formSuccess.classList.remove('visible'); }, 5000);
-    });
-  }
+      if (!consent.checked) {
+        if (consentWrap) consentWrap.classList.add('error');
+        consent.focus();
+        setTimeout(function() { if (consentWrap) consentWrap.classList.remove('error'); }, 2500);
+        return;
+      }
 
-  // Бегущая строка
-  var marqueeTrack = document.getElementById('marqueeTrack');
-  if (marqueeTrack) {
-    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
-  }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем...';
+      }
 
-  // Параллакс hero
-  var hero = document.querySelector('.hero');
-  if (hero && window.matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('mousemove', function(e) {
-      var rect = hero.getBoundingClientRect();
-      var x = (e.clientX - rect.left) / rect.width - 0.5;
-      var y = (e.clientY - rect.top) / rect.height - 0.5;
-      hero.querySelectorAll('.hero-blob').forEach(function(blob, i) {
-        var factor = (i + 1) * 12;
-        blob.style.transform = 'translate(' + (x * factor) + 'px, ' + (y * factor) + 'px)';
+      var textForMax =
+        'Новая заявка с сайта ООО «ГЕРМЕССТРОЙ»\n' +
+        'Имя: ' + name + '\n' +
+        'Телефон: ' + phone + '\n' +
+        'Сообщение: ' + (msg || '—');
+
+      var fd = new FormData();
+      fd.append('name', name);
+      fd.append('phone', phone);
+      fd.append('message', msg);
+      fd.append('_subject', 'Заявка с сайта ООО ГЕРМЕССТРОЙ');
+      fd.append('_template', 'table');
+      fd.append('_captcha', 'false');
+
+      var emailPromise = fetch(CONFIG.FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: fd
+      }).then(function(r) {
+        return r.json().catch(function() { return {}; }).then(function(data) {
+          if (!r.ok) throw new Error('FormSubmit error');
+          return data;
+        });
       });
+
+      var maxPromise = sendToMax(textForMax);
+
+      Promise.all([emailPromise, maxPromise])
+        .then(function() {
+          if (formSuccess) formSuccess.classList.add('visible');
+          form.reset();
+          if (consentWrap) consentWrap.classList.remove('error');
+          setTimeout(function() {
+            if (formSuccess) formSuccess.classList.remove('visible');
+          }, 7000);
+        })
+        .catch(function() {
+          showError('⚠️ Не удалось отправить заявку. Попробуйте ещё раз или напишите на ooogermes-stroj@yandex.ru');
+        })
+        .finally(function() {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить заявку →';
+          }
+        });
     });
   }
 })();
